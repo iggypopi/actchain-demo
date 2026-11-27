@@ -1,0 +1,30 @@
+# ⚠️ DELIBERATELY VULNERABLE EXAMPLE — not active (lives outside .github/workflows).
+#
+# To watch ActChain's policy gate slam shut, copy this file into
+# .github/workflows/ and re-run the scan with --create-pr:
+#
+#   - zizmor/opengrep will flag the issues below (template injection,
+#     pull_request_target + PR head checkout, secrets exposure)
+#   - the policy gate blocks the pinning PR and tells you why
+#   - with --ai, the triage agent explains each finding
+#
+# Remove it again (or keep it on a branch) to get back to a passing gate.
+
+name: Risky
+on:
+  pull_request_target:        # runs with write perms + secrets on fork PRs
+    types: [opened, edited]
+
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}   # checks out untrusted fork code
+
+      - name: Say hello
+        run: |
+          echo "Hello ${{ github.event.pull_request.title }}"   # template injection
+        env:
+          SUPER_SECRET: ${{ secrets.GITHUB_TOKEN }}
