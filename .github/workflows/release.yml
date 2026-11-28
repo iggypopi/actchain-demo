@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+          # Release builds must not restore caches (cache-poisoning risk)
+          package-manager-cache: false
 
       # Third-party action (unpinned tag)
       - uses: softprops/action-gh-release@v2
