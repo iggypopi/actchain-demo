@@ -1,0 +1,39 @@
+# ⚠️ SUPPLY-CHAIN SHOWCASE — not active (lives outside .github/workflows, so
+# GitHub never runs it). Every reference below is a real, publicly documented
+# case that ActChain's graph checks and built-in rules are meant to catch.
+#
+# Scan just this file:
+#
+#   actchain scan --repo iggypopi/actchain-demo --workflow-path examples/supply-chain-risks.yml
+#
+# Expected: a red "malicious" alert and exit code 2 (known-compromised action
+# versions), an impostor-commit finding, a renamed-repository finding, and
+# residual-risk findings for actions whose own steps use mutable references.
+
+name: Supply chain showcase
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  showcase:
+    runs-on: ubuntu-latest
+    steps:
+      # Known-compromised version: GHSA-mrrh-fwg8-r2c3 / CVE-2025-30066
+      # (tj-actions/changed-files <= 45.0.7 dumped CI secrets to the logs).
+      - uses: tj-actions/changed-files@v45.0.7
+
+      # Known-compromised floating tag: GHSA-qmg3-hpqr-gqvc (reviewdog/action-setup "= 1").
+      - uses: reviewdog/action-setup@v1
+
+      # Impostor commit: this SHA exists only in a FORK of softprops/action-gh-release
+      # (the head of a pull request), yet GitHub serves it under the parent's name.
+      - uses: softprops/action-gh-release@209eeaa76ea667bd97b21be7aa3655303fc5d7be
+
+      # Renamed repository: zricethezav/gitleaks-action now lives at gitleaks/gitleaks-action.
+      - uses: zricethezav/gitleaks-action@master
+
+      # Composite action whose own steps call other actions by tag and pipe a
+      # downloaded script into a shell: pinning it does not freeze either.
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
