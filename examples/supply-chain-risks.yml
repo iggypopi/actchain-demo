@@ -34,6 +34,10 @@ jobs:
       # Renamed repository: zricethezav/gitleaks-action now lives at gitleaks/gitleaks-action.
       - uses: zricethezav/gitleaks-action@master
 
-      # Composite action whose own steps call other actions by tag and pipe a
-      # downloaded script into a shell: pinning it does not freeze either.
+      # Composite action that pipes a downloaded script into a shell at run
+      # time: pinning the action does not pin what that script does.
       - uses: actions-rust-lang/setup-rust-toolchain@v1
+
+      # Composite action whose own steps call another action by tag
+      # (actions/cache@v4): pinning it does not freeze that inner reference.
+      - uses: pre-commit/action@v3.0.1
