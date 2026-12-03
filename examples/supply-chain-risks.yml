@@ -28,8 +28,9 @@ jobs:
       - uses: reviewdog/action-setup@v1
 
       # Impostor commit: this SHA exists only in a FORK of softprops/action-gh-release
-      # (the head of a pull request), yet GitHub serves it under the parent's name.
-      - uses: softprops/action-gh-release@209eeaa76ea667bd97b21be7aa3655303fc5d7be
+      # (the head of a pull request that was closed without being merged), yet GitHub
+      # serves it under the parent's name.
+      - uses: softprops/action-gh-release@3b26826da9e520dc1257f22bb3c2d9513bfbcedb
 
       # Renamed repository: zricethezav/gitleaks-action now lives at gitleaks/gitleaks-action.
       - uses: zricethezav/gitleaks-action@master
