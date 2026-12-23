@@ -6,8 +6,9 @@
 #
 #   actchain scan --repo iggypopi/actchain-demo --workflow-path examples/supply-chain-risks.yml
 #
-# Expected: a red "malicious" alert and exit code 2 (known-compromised action
-# versions), an impostor-commit finding, a renamed-repository finding, and
+# Expected: a red "malicious" alert and exit code 2 (a known-compromised action
+# version), a "cannot verify" finding for a floating tag named by a malware
+# advisory, an impostor-commit finding, a renamed-repository finding, and
 # residual-risk findings for actions whose own steps use mutable references.
 
 name: Supply chain showcase
@@ -24,7 +25,9 @@ jobs:
       # (tj-actions/changed-files <= 45.0.7 dumped CI secrets to the logs).
       - uses: tj-actions/changed-files@v45.0.7
 
-      # Known-compromised floating tag: GHSA-qmg3-hpqr-gqvc (reviewdog/action-setup "= 1").
+      # Floating tag named by a malware advisory: GHSA-qmg3-hpqr-gqvc (reviewdog/action-setup "= 1").
+      # v1 was moved to a malicious commit in March 2025 and now points at a later
+      # release, so ActChain reports that it cannot verify the commit and blocks pinning.
       - uses: reviewdog/action-setup@v1
 
       # Impostor commit: this SHA exists only in a FORK of softprops/action-gh-release
