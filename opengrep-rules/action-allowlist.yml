@@ -1,0 +1,15 @@
+# Example of a custom rule run by ActChain's OpenGrep scanner, e.g. an
+# organisation policy: only actions from actions/* and github/* are approved.
+#
+#   actchain scan --repo iggypopi/actchain-demo --workflow-path examples/full-showcase.yml \
+#     --opengrep-rules opengrep-rules
+#
+# Needs OpenGrep or Semgrep installed (pip install semgrep).
+rules:
+  - id: demo-action-not-on-allowlist
+    message: >-
+      This action is not on the organisation's allowlist (only actions/* and
+      github/* are approved). Review it before it runs with your secrets.
+    severity: WARNING
+    languages: [regex]
+    pattern-regex: '(?m)^[ \t]*(?:-[ \t]+)?uses:[ \t]*["'']?(?!actions/|github/|\./)[A-Za-z0-9_.-]+/[^\s"''@]+@[^\s"'']+'

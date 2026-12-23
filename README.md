@@ -31,6 +31,9 @@ actchain scan --repo iggypopi/actchain-demo --full --create-pr
 ```bash
 # everything at once: rules, graph checks and zizmor in one scan (exit code 2)
 actchain scan --repo iggypopi/actchain-demo --workflow-path examples/full-showcase.yml
+
+# same, plus a custom OpenGrep rule (needs `pip install semgrep`; run from a clone of this repo)
+actchain scan --repo iggypopi/actchain-demo --workflow-path examples/full-showcase.yml --opengrep-rules opengrep-rules
 ```
 
 ```bash
