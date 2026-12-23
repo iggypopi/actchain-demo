@@ -11,6 +11,7 @@ the GitHub Actions supply-chain scanner.
 | `.github/workflows/release.yml` | Manual-only: a third-party action (`softprops/action-gh-release`) |
 | `.github/workflows/security.yml` | Manual-only: subpath action refs (`github/codeql-action/init@v3`) |
 | `examples/supply-chain-risks.yml` | **Inactive** showcase of real supply-chain cases: a known-compromised action version, a floating tag named by a malware advisory, an impostor commit, a renamed repository, mutable references inside pinned actions |
+| `examples/malicious-steps.yml` | **Inactive, inert** showcase of malicious CI techniques (runner memory dump, environment exfiltration, reverse shell, encoded payload, ...) for ActChain's built-in rules |
 | `examples/risky-workflow.yml` | **Inactive** vulnerable workflow — copy it into `.github/workflows/` to watch ActChain's policy gate block the pinning PR |
 
 ## Quick start
@@ -29,6 +30,11 @@ actchain scan --repo iggypopi/actchain-demo --full --create-pr
 ```bash
 # the supply-chain showcase: expect a red "malicious" alert and exit code 2
 actchain scan --repo iggypopi/actchain-demo --workflow-path examples/supply-chain-risks.yml
+```
+
+```bash
+# the built-in rules showcase: every step is flagged, exit code 2
+actchain scan --repo iggypopi/actchain-demo --workflow-path examples/malicious-steps.yml
 ```
 
 See the ActChain README for `--ai`, exit codes, and everything else.
